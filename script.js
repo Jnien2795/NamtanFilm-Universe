@@ -496,56 +496,53 @@ const series=[
 ];
 
 
-function renderSeries() {
-  $("#seriesGrid").innerHTML = series.map((s, i) => `
-    <article class="series-card ${s.disabled ? "disabled" : ""}">
+
+function renderSeries(){
+  $("#seriesGrid").innerHTML=series.map((s,i)=>`
+    <article class="series-card ${s.disabled?"disabled":""}">
       <div class="series-poster">
-        <span>${s.title}</span>
+        ${s.image
+          ? `<img src="${s.image}" alt="${s.title} poster">`
+          : `<span>${s.title}</span>`
+        }
       </div>
 
       <div class="series-info">
         <h3>${s.title}</h3>
-        <p>${lang === "zh" ? "Namtan 饰演" : "Namtan as"} ${s.namtan}</p>
-        <p>${lang === "zh" ? "Film 饰演" : "Film as"} ${s.film}</p>
-
-        <button data-series="${i}" ${s.disabled ? "disabled" : ""}>
-          ${s.disabled ? t("notClickable") : t("viewTrailer")}
+        <p>${lang==="zh"?"Namtan 饰演":"Namtan as"} ${s.namtan}</p>
+        <p>${lang==="zh"?"Film 饰演":"Film as"} ${s.film}</p>
+        <button data-series="${i}" ${s.disabled?"disabled":""}>
+          ${s.disabled?t("notClickable"):t("viewTrailer")}
         </button>
       </div>
     </article>
   `).join("");
 
-  $$("[data-series]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const s = series[Number(btn.dataset.series)];
+  $$("[data-series]").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      const s=series[Number(btn.dataset.series)];
+      if(!s.video)return;
 
-      if (!s.video) return;
-
-      $("#modalTitle").textContent = s.title;
-
-      $("#modalMeta").innerHTML = `
-        <p>
-          ${lang === "zh" ? "Namtan 饰演" : "Namtan as"} ${s.namtan}
-          ·
-          ${lang === "zh" ? "Film 饰演" : "Film as"} ${s.film}
-        </p>
+      $("#modalTitle").textContent=s.title;
+      $("#modalMeta").innerHTML=`
+        <p>${lang==="zh"?"Namtan 饰演":"Namtan as"} ${s.namtan} ·
+        ${lang==="zh"?"Film 饰演":"Film as"} ${s.film}</p>
         <p>${s.label}</p>
       `;
 
-      $("#modalVideo").innerHTML = `
-        <iframe
-          src="https://www.youtube-nocookie.com/embed/${s.video}"
+      $("#modalVideo").innerHTML=`
+        <iframe src="https://www.youtube-nocookie.com/embed/${s.video}"
           title="${s.title}"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen>
-        </iframe>
+          allowfullscreen></iframe>
       `;
 
       $("#seriesModal").classList.add("open");
-      $("#seriesModal").setAttribute("aria-hidden", "false");
+      $("#seriesModal").setAttribute("aria-hidden","false");
     });
   });
 }
+
 
 $$("[data-close-modal]").forEach(el => {
   el.addEventListener("click", closeModal);
