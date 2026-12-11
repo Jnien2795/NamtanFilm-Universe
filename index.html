@@ -145,7 +145,14 @@ section {
   font-size: 20px;
 }
 
-.card-content {
+  .photo {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  display: block;
+}
+
+  .card-content {
   padding: 22px;
   line-height: 1.8;
 }
@@ -245,6 +252,33 @@ footer {
   .calendar-wrap { padding: 12px; }
   .day { min-height: 43px; padding: 10px 1px; }
 }
+
+.native-name {
+  color: #7189ad;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.card-content h4 {
+  color: #5478a8;
+  margin-top: 24px;
+  border-bottom: 1px solid #e5ebf4;
+  padding-bottom: 8px;
+}
+
+.card-content strong {
+  color: #28466e;
+}
+
+.card {
+  transition: transform .3s ease,
+              box-shadow .3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 35px #233c5c18;
+}
 </style>
 </head>
 
@@ -273,6 +307,7 @@ footer {
   </button>
 </div>
 
+
 <section id="profile">
   <div class="section-title">
     <h2 id="profileTitle">Meet Our Stars</h2>
@@ -280,29 +315,132 @@ footer {
   </div>
 
   <div class="cards">
+
+    <!-- NAMTAN -->
     <div class="card">
-      <div class="card-image">Namtan ✦</div>
+      <img class="photo"
+           src="images/namtan.jpg"
+           alt="Namtan Tipnaree">
+
       <div class="card-content">
-        <div class="tag">THE STAR</div>
+        <div class="tag">THE STAR · 01</div>
         <h3>Namtan Tipnaree</h3>
-        <p id="namtanText">
-          Discover Namtan's story, career, achievements and memorable moments.
+        <p class="native-name">
+          น้ำตาล ทิพนารี วีรวัฒโนดม
+        </p>
+
+        <p>
+          <strong>Also Known As</strong><br>
+          Tan, Thipnaree, ตาล,<br>
+          นฤมล วีรวัฒโนดม
+        </p>
+
+        <p>
+          <strong>Nationality:</strong> Thai<br>
+          <strong>Gender:</strong> Female<br>
+          <strong>Birthday:</strong> July 1, 1996
         </p>
       </div>
     </div>
 
+    <!-- FILM -->
     <div class="card">
-      <div class="card-image">Film ✦</div>
+      <img class="photo"
+           src="images/film.jpg"
+           alt="Film Rachanun Mahawan">
+
       <div class="card-content">
-        <div class="tag">THE STAR</div>
-        <h3>Film Rachanun</h3>
-        <p id="filmText">
-          Discover Film's story, career, achievements and memorable moments.
+        <div class="tag">THE STAR · 02</div>
+        <h3>Film Rachanun Mahawan</h3>
+        <p class="native-name">
+          ฟิล์ม รชานันท์ มหาวรรณ์
+        </p>
+
+        <p>
+          <strong>Also Known As</strong><br>
+          Rachanan Mahawan
+        </p>
+
+        <p>
+          <strong>Nationality:</strong> Thai<br>
+          <strong>Gender:</strong> Female<br>
+          <strong>Birthday:</strong> July 14, 2000
         </p>
       </div>
     </div>
+
   </div>
 </section>
+
+
+<!-- LUNAR PROFILE -->
+<section id="lunar">
+
+  <div class="section-title">
+    <h2>☾ Meet Lunar</h2>
+    <p>Our little moon, our special mascot.</p>
+  </div>
+
+  <div class="cards">
+
+    <div class="card">
+
+      <img class="photo"
+           src="images/lunar.jpg"
+           alt="Lunar mascot">
+
+      <div class="card-content">
+
+        <div class="tag">OUR SPECIAL MASCOT</div>
+
+        <h3>Lunar ☾</h3>
+
+        <p>
+          Born on December 7, 2024.
+          Lunar represents NamtanFilm fans
+          bringing love and brightness.
+        </p>
+
+        <h4>✦ Character Design</h4>
+
+        <p>
+          A unique blend of a freshly hatched
+          duckling and a chubby panda,
+          paired with a forget-me-not flower.
+        </p>
+
+        <h4>✦ Special Milestones</h4>
+
+        <p>
+          <strong>December 7, 2024</strong><br>
+          Lunar's Birthday
+        </p>
+
+        <p>
+          <strong>March 6, 2025</strong><br>
+          Live Debut
+        </p>
+
+        <p>
+          <strong>May 30, 2026</strong><br>
+          First Talking Appearance
+        </p>
+
+        <h4>✦ Music</h4>
+
+        <p>
+          <strong>LUNAR Is Here</strong><br>
+          Single & Music Video<br>
+          GMMTV RECORDS<br>
+          Released in late October 2026.
+        </p>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
 
 <section id="lunar">
   <div class="section-title">
@@ -312,7 +450,9 @@ footer {
 
   <div class="cards">
     <div class="card">
-      <div class="card-image">☾ LUNAR ☾</div>
+      <img class="photo"
+     src="images/lunar.jpg"
+     alt="Lunar mascot">
       <div class="card-content">
         <div class="tag">OUR MASCOT</div>
         <h3>Lunar</h3>
@@ -370,9 +510,128 @@ footer {
 
 // Add verified events here.
 // Month is 1-12. Example below is an illustrative placeholder.
+
 const events = [
-  // { date: "2027-01-15", title: "Event name", location: "Location" }
+
+  {
+    date: "2026-12-11",
+    title: "JOURNAL BODY OIL UNWRAP FESTIWOW WITH JUNIOR & LUNAR",
+    titleZh: "JOURNAL BODY OIL UNWRAP FESTIWOW WITH JUNIOR & LUNAR",
+    category: "Lunar",
+    participants: "Lunar",
+    location: "Live on TikTok: @Journalboutiqueth",
+    locationZh: "TikTok 直播：@Journalboutiqueth",
+    time: "08:00 PM (Bangkok Time)",
+    note: "",
+    noteZh: ""
+  },
+
+  {
+    date: "2026-12-12",
+    title: "Hello Sunshine, Hello Best Skin with Film & Lunar",
+    titleZh: "Hello Sunshine, Hello Best Skin with Film & Lunar",
+    category: "Film",
+    participants: "Film Rachanun + Lunar",
+    location: "L'Oréal Shopee Live",
+    locationZh: "L'Oréal Shopee Live 直播",
+    time: "12:00–13:00 (Bangkok Time)",
+    note: "",
+    noteZh: ""
+  },
+
+  {
+    date: "2026-12-12",
+    title: "INFINITY Medical Clinic",
+    titleZh: "INFINITY Medical Clinic",
+    category: "Lunar",
+    participants: "Lunar",
+    location: "Central RAMA 3",
+    locationZh: "Central RAMA 3",
+    time: "05:00 PM (Bangkok Time)",
+    note: "",
+    noteZh: ""
+  },
+
+  {
+    date: "2026-12-13",
+    title: "NAMTANFILM - DOUBLE TROUBLE WITH LUNAR IN HO CHI MINH CITY",
+    titleZh: "NAMTANFILM - DOUBLE TROUBLE WITH LUNAR IN HO CHI MINH CITY",
+    category: "NamtanFilm",
+    participants: "NamtanFilm + Lunar",
+    location: "C30 Stage, Ho Chi Minh City",
+    locationZh: "C30 Stage, 胡志明市",
+    time: "04:00 PM (Vietnam Time)",
+    note: "",
+    noteZh: ""
+  },
+
+  {
+    date: "2026-12-20",
+    title: "FILM & LUNAR 1st FAN MEETING IN KUALA LUMPUR",
+    titleZh: "FILM & LUNAR 1st FAN MEETING IN KUALA LUMPUR",
+    category: "Film",
+    participants: "Film Rachanun + Lunar",
+    location: "JioSpace, Kuala Lumpur",
+    locationZh: "JioSpace, 吉隆坡",
+    time: "03:30 PM (Malaysia Time)",
+    note: "",
+    noteZh: ""
+  },
+
+  {
+    date: "2026-12-24",
+    title: "SF Friends Screening Marvel Studios' Avengers: Doomsday",
+    titleZh: "SF Friends Screening Marvel Studios' Avengers: Doomsday",
+    category: "NamtanFilm",
+    participants: "NamtanFilm + Lunar",
+    location: "SFW CentralWorld, WORLD MAX CINEMA",
+    locationZh: "SFW CentralWorld, WORLD MAX CINEMA",
+    time: "05:30 PM (Bangkok Time)",
+    note: "",
+    noteZh: ""
+  },
+
+  {
+    date: "2026-12-24",
+    title: "KING POWER CELEBRATION 2027: LET THE JOY MOVE YOU",
+    titleZh: "KING POWER CELEBRATION 2027: LET THE JOY MOVE YOU",
+    category: "Lunar",
+    participants: "Lunar",
+    location: "King Power Rangnam",
+    locationZh: "King Power Rangnam",
+    time: "06:00 PM (Bangkok Time)",
+    note: "",
+    noteZh: ""
+  },
+
+  {
+    date: "2026-12-26",
+    title: "Sweet Year-End · Meet Namtan",
+    titleZh: "Sweet Year-End · Meet Namtan",
+    category: "Namtan",
+    participants: "Namtan Tipnaree",
+    location: "China (Not publicly disclosed)",
+    locationZh: "中国（地点暂未公开）",
+    time: "Time TBA",
+    note: "",
+    noteZh: ""
+  },
+
+  {
+    date: "2026-12-27",
+    title: "Starlight Gathering · Meet Film",
+    titleZh: "Starlight Gathering · Meet Film",
+    category: "Film",
+    participants: "Film Rachanun",
+    location: "China (Not publicly disclosed)",
+    locationZh: "中国（地点暂未公开）",
+    time: "Time TBA",
+    note: "",
+    noteZh: ""
+  }
+
 ];
+
 
 let currentDate = new Date();
 let language = "en";
@@ -467,7 +726,31 @@ function renderCalendar() {
     const hasEvent = events.some(event => event.date === dateString);
 
     if(isToday) el.classList.add("today");
-    if(hasEvent) el.classList.add("event");
+    const dayEvents = events.filter(
+  event => event.date === dateString
+);
+
+if(dayEvents.length > 0) {
+  el.classList.add("event");
+
+  const categories = [...new Set(
+    dayEvents.map(event => event.category)
+  )];
+
+  const colors = {
+    Namtan: "#4F8FD8",
+    Film: "#F5D36F",
+    NamtanFilm: "linear-gradient(90deg, #4F8FD8 50%, #F5D36F 50%)",
+    Lunar: "linear-gradient(90deg, #202020 50%, #FFFFFF 50%)"
+  };
+
+  if(categories.length === 1) {
+    el.style.background = colors[categories[0]] || "#DCEAFF";
+  } else {
+    el.style.background =
+      "linear-gradient(90deg, #4F8FD8 50%, #F5D36F 50%)";
+  }
+}
 
     el.innerText = day;
     calendar.appendChild(el);
