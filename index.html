@@ -2,800 +2,227 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NamtanFilm Universe</title>
-
-<style>
-:root {
-  --navy: #19345d;
-  --blue: #dceaff;
-  --blue-dark: #5279ad;
-  --yellow: #ffe9a8;
-  --cream: #fffdf7;
-  --text: #263957;
-}
-
-* { box-sizing: border-box; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  margin: 0;
-  background: var(--cream);
-  color: var(--text);
-  font-family: Georgia, "Noto Serif SC", serif;
-}
-
-header {
-  background: rgba(255,253,247,.96);
-  padding: 18px 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  border-bottom: 1px solid #e8edf5;
-}
-
-.logo {
-  color: var(--navy);
-  font-size: 21px;
-  font-weight: bold;
-  letter-spacing: 1px;
-}
-
-nav {
-  display: flex;
-  gap: 18px;
-  align-items: center;
-}
-
-nav a {
-  text-decoration: none;
-  color: var(--navy);
-  font-size: 13px;
-}
-
-button {
-  cursor: pointer;
-  border: none;
-  border-radius: 30px;
-  padding: 10px 17px;
-  background: var(--navy);
-  color: white;
-}
-
-.hero {
-  background: linear-gradient(135deg,#18345e,#527bad);
-  color: white;
-  text-align: center;
-  padding: 105px 20px;
-}
-
-.hero .small {
-  color: var(--yellow);
-  letter-spacing: 4px;
-  font-size: 12px;
-}
-
-.hero h1 {
-  font-size: clamp(38px,7vw,76px);
-  margin: 20px 0;
-  color: #fff0b9;
-}
-
-.hero p {
-  max-width: 550px;
-  margin: auto;
-  line-height: 1.9;
-  color: #e1eaff;
-}
-
-.hero button {
-  margin-top: 28px;
-  background: var(--yellow);
-  color: var(--navy);
-}
-
-section {
-  padding: 75px 8%;
-  scroll-margin-top: 75px;
-}
-
-.section-title {
-  text-align: center;
-  margin-bottom: 38px;
-}
-
-.section-title h2 {
-  font-size: 32px;
-  color: var(--navy);
-}
-
-.section-title p {
-  color: #8796aa;
-  font-size: 14px;
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-  gap: 25px;
-  max-width: 1000px;
-  margin: auto;
-}
-
-.card {
-  background: white;
-  border-radius: 18px;
-  overflow: hidden;
-  box-shadow: 0 8px 28px #233c5c12;
-  border: 1px solid #e9edf5;
-}
-
-.card-image {
-  height: 220px;
-  background: linear-gradient(140deg,#b9d4f4,#fff0bf);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--navy);
-  font-size: 20px;
-}
-
-  .photo {
-  width: 100%;
-  height: 250px;
-  object-fit: cover;
-  display: block;
-}
-
-  .card-content {
-  padding: 22px;
-  line-height: 1.8;
-}
-
-.card-content h3 { color: var(--navy); }
-
-.tag {
-  color: #8c6e2c;
-  font-size: 11px;
-  letter-spacing: 2px;
-}
-
-#lunar { background: #eef4ff; }
-
-.calendar-wrap {
-  max-width: 850px;
-  margin: auto;
-  background: white;
-  border-radius: 20px;
-  padding: 25px;
-  box-shadow: 0 8px 30px #233c5c10;
-}
-
-.calendar-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 20px;
-}
-
-.calendar-head h3 { color: var(--navy); }
-
-.calendar {
-  display: grid;
-  grid-template-columns: repeat(7,1fr);
-  gap: 7px;
-  text-align: center;
-}
-
-.day-name {
-  color: #8294ad;
-  font-size: 12px;
-  padding: 10px 0;
-}
-
-.day {
-  min-height: 55px;
-  padding: 12px 3px;
-  border-radius: 10px;
-  background: #f5f8fd;
-  font-size: 13px;
-}
-
-.day.today { background: var(--yellow); }
-.day.event { border: 2px solid #86a9d8; }
-.day.empty { background: transparent; }
-
-.event-list {
-  max-width: 850px;
-  margin: 35px auto 0;
-}
-
-.event-item {
-  background: white;
-  border-left: 4px solid #83a9df;
-  padding: 18px;
-  margin: 12px 0;
-  border-radius: 8px;
-  box-shadow: 0 4px 16px #233c5c0c;
-}
-
-.event-item h4 { margin: 0 0 8px; }
-.event-item p { font-size: 13px; color: #718198; }
-
-.gallery-note {
-  text-align: center;
-  color: #718198;
-  line-height: 2;
-}
-
-footer {
-  background: var(--navy);
-  color: #e6edfa;
-  text-align: center;
-  padding: 35px 15px;
-  font-size: 12px;
-  line-height: 2;
-}
-
-@media(max-width:650px) {
-  header { padding: 15px 4%; }
-  .logo { font-size: 15px; }
-  nav { gap: 9px; }
-  nav a { font-size: 10px; }
-  nav a:nth-child(2), nav a:nth-child(4) { display:none; }
-  section { padding: 55px 5%; }
-  .calendar-wrap { padding: 12px; }
-  .day { min-height: 43px; padding: 10px 1px; }
-}
-
-.native-name {
-  color: #7189ad;
-  font-size: 14px;
-  letter-spacing: 1px;
-}
-
-.card-content h4 {
-  color: #5478a8;
-  margin-top: 24px;
-  border-bottom: 1px solid #e5ebf4;
-  padding-bottom: 8px;
-}
-
-.card-content strong {
-  color: #28466e;
-}
-
-.card {
-  transition: transform .3s ease,
-              box-shadow .3s ease;
-}
-
-.card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 14px 35px #233c5c18;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A bilingual fan universe dedicated to NamtanFilm and Lunar.">
+  <meta name="theme-color" content="#5DCEEC">
+  <title>NamtanFilm Universe</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
-
 <body>
+  <header class="site-header">
+    <a class="brand" href="#home">
+      <span class="brand-mark">NF</span>
+      <span>NAMTANFILM <b>UNIVERSE</b></span>
+    </a>
+    <nav class="main-nav" id="mainNav">
+      <a href="#profiles" data-i18n="navProfiles">Profiles</a>
+      <a href="#schedule" data-i18n="navSchedule">Schedule</a>
+      <a href="#series" data-i18n="navSeries">Series</a>
+      <a href="#fanmeetings" data-i18n="navFanmeetings">Fan Meetings</a>
+      <a href="#fancon" data-i18n="navFancon">Fancon</a>
+      <a href="#music" data-i18n="navMusic">Music</a>
+    </nav>
+    <div class="header-actions">
+      <button class="language-toggle" id="languageToggle" type="button">中文</button>
+      <button class="menu-toggle" id="menuToggle" type="button">☰</button>
+    </div>
+  </header>
 
-<header>
-  <div class="logo">✦ NamtanFilm Universe</div>
-  <nav>
-    <a href="#home">HOME</a>
-    <a href="#profile">PROFILE</a>
-    <a href="#lunar">LUNAR</a>
-    <a href="#schedule">SCHEDULE</a>
-    <a href="#gallery">GALLERY</a>
-    <button onclick="toggleLanguage()" id="langBtn">中文</button>
-  </nav>
-</header>
-
-<div class="hero" id="home">
-  <div class="small">A LITTLE WORLD FULL OF LOVE</div>
-  <h1>Two Stars, One Universe.</h1>
-  <p id="heroText">
-    A little universe dedicated to Namtan, Film and their lovely mascot Lunar.
-  </p>
-  <button onclick="document.querySelector('#profile').scrollIntoView()">
-    Explore the Universe ✦
-  </button>
-</div>
-
-
-<section id="profile">
-  <div class="section-title">
-    <h2 id="profileTitle">Meet Our Stars</h2>
-    <p id="profileSub">Two beautiful souls, one special universe.</p>
-  </div>
-
-  <div class="cards">
-
-    <!-- NAMTAN -->
-    <div class="card">
-      <img class="photo"
-           src="images/namtan.jpg"
-           alt="Namtan Tipnaree">
-
-      <div class="card-content">
-        <div class="tag">THE STAR · 01</div>
-        <h3>Namtan Tipnaree</h3>
-        <p class="native-name">
-          น้ำตาล ทิพนารี วีรวัฒโนดม
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-glow glow-one"></div>
+      <div class="hero-glow glow-two"></div>
+      <div class="hero-content">
+        <p class="eyebrow" data-i18n="heroEyebrow">A LITTLE UNIVERSE FULL OF LOVE</p>
+        <h1>NAMTANFILM<br><span>UNIVERSE</span></h1>
+        <p class="hero-subtitle" data-i18n="heroSubtitle">
+          A fan-made space for Namtan Tipnaree, Film Rachanun & their beloved mascot, Lunar.
         </p>
-
-        <p>
-          <strong>Also Known As</strong><br>
-          Tan, Thipnaree, ตาล,<br>
-          นฤมล วีรวัฒโนดม
-        </p>
-
-        <p>
-          <strong>Nationality:</strong> Thai<br>
-          <strong>Gender:</strong> Female<br>
-          <strong>Birthday:</strong> July 1, 1996
-        </p>
+        <a class="primary-button" href="#profiles" data-i18n="explore">
+          EXPLORE THE UNIVERSE <span>↗</span>
+        </a>
       </div>
-    </div>
-
-    <!-- FILM -->
-    <div class="card">
-      <img class="photo"
-           src="images/film.jpg"
-           alt="Film Rachanun Mahawan">
-
-      <div class="card-content">
-        <div class="tag">THE STAR · 02</div>
-        <h3>Film Rachanun Mahawan</h3>
-        <p class="native-name">
-          ฟิล์ม รชานันท์ มหาวรรณ์
-        </p>
-
-        <p>
-          <strong>Also Known As</strong><br>
-          Rachanan Mahawan
-        </p>
-
-        <p>
-          <strong>Nationality:</strong> Thai<br>
-          <strong>Gender:</strong> Female<br>
-          <strong>Birthday:</strong> July 14, 2000
-        </p>
+      <div class="hero-photo-wrap">
+        <img src="images/namtanfilm.jpg" alt="NamtanFilm" class="hero-photo">
+        <span class="floating-star star-a">✦</span>
+        <span class="floating-star star-b">✧</span>
+        <span class="hero-caption">NAMTAN ♡ FILM ♡ LUNAR</span>
       </div>
-    </div>
-
-  </div>
-</section>
-
-
-<!-- LUNAR PROFILE -->
-<section id="lunar">
-
-  <div class="section-title">
-    <h2>☾ Meet Lunar</h2>
-    <p>Our little moon, our special mascot.</p>
-  </div>
-
-  <div class="cards">
-
-    <div class="card">
-
-      <img class="photo"
-           src="images/lunar.jpg"
-           alt="Lunar mascot">
-
-      <div class="card-content">
-
-        <div class="tag">OUR SPECIAL MASCOT</div>
-
-        <h3>Lunar ☾</h3>
-
-        <p>
-          Born on December 7, 2024.
-          Lunar represents NamtanFilm fans
-          bringing love and brightness.
-        </p>
-
-        <h4>✦ Character Design</h4>
-
-        <p>
-          A unique blend of a freshly hatched
-          duckling and a chubby panda,
-          paired with a forget-me-not flower.
-        </p>
-
-        <h4>✦ Special Milestones</h4>
-
-        <p>
-          <strong>December 7, 2024</strong><br>
-          Lunar's Birthday
-        </p>
-
-        <p>
-          <strong>March 6, 2025</strong><br>
-          Live Debut
-        </p>
-
-        <p>
-          <strong>May 30, 2026</strong><br>
-          First Talking Appearance
-        </p>
-
-        <h4>✦ Music</h4>
-
-        <p>
-          <strong>LUNAR Is Here</strong><br>
-          Single & Music Video<br>
-          GMMTV RECORDS<br>
-          Released in late October 2026.
-        </p>
-
+      <div class="hero-bottom">
+        <span>BLUE #5DCEEC</span>
+        <span class="hero-line"></span>
+        <span>YELLOW #FDE626</span>
       </div>
-    </div>
+    </section>
 
-  </div>
-</section>
+    <section class="section intro-strip">
+      <p data-i18n="intro">One universe, three lovely stars, countless memories.</p>
+      <span>✦ ✦ ✦</span>
+    </section>
 
-
-<section id="lunar">
-  <div class="section-title">
-    <h2>☾ Meet Lunar</h2>
-    <p id="lunarSub">Our little moon, our special mascot.</p>
-  </div>
-
-  <div class="cards">
-    <div class="card">
-      <img class="photo"
-     src="images/lunar.jpg"
-     alt="Lunar mascot">
-      <div class="card-content">
-        <div class="tag">OUR MASCOT</div>
-        <h3>Lunar</h3>
-        <p id="lunarText">
-          Welcome to Lunar's little corner. Add Lunar's official
-          mascot introduction, personality, birthday and fun facts here.
-        </p>
+    <section class="section" id="profiles">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" data-i18n="section01">01 / GET TO KNOW THEM</p>
+          <h2 data-i18n="profilesTitle">Meet the Universe</h2>
+        </div>
+        <p data-i18n="profilesHint">Choose a profile to discover more.</p>
       </div>
+
+      <div class="profile-grid">
+        <button class="profile-card namtan-card" data-profile="namtan" type="button">
+          <img src="images/namtan.jpg" alt="Namtan Tipnaree">
+          <span class="profile-number">01</span>
+          <span class="profile-name">NAMTAN</span>
+          <span class="profile-cta" data-i18n="viewProfile">VIEW PROFILE ↗</span>
+        </button>
+
+        <button class="profile-card film-card" data-profile="film" type="button">
+          <img src="images/film.jpg" alt="Film Rachanun">
+          <span class="profile-number">02</span>
+          <span class="profile-name">FILM</span>
+          <span class="profile-cta" data-i18n="viewProfile">VIEW PROFILE ↗</span>
+        </button>
+
+        <button class="profile-card lunar-card" data-profile="lunar" type="button">
+          <img src="images/lunar.jpg" alt="Lunar mascot">
+          <span class="profile-number">03</span>
+          <span class="profile-name">LUNAR</span>
+          <span class="profile-cta" data-i18n="viewProfile">VIEW PROFILE ↗</span>
+        </button>
+      </div>
+
+      <div class="profile-detail" id="profileDetail" aria-live="polite">
+        <div class="detail-placeholder">
+          <span>✦</span>
+          <p data-i18n="profilePrompt">Select one of the three cards above to open a profile.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section schedule-section" id="schedule">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" data-i18n="section02">02 / SAVE THE DATE</p>
+          <h2 data-i18n="scheduleTitle">Schedule</h2>
+        </div>
+        <p data-i18n="scheduleHint">Event times are shown in the local time zone stated in each listing.</p>
+      </div>
+
+      <div class="legend">
+        <span><i class="legend-color namtan-color"></i>Namtan</span>
+        <span><i class="legend-color film-color"></i>Film</span>
+        <span><i class="legend-color duo-color"></i>NamtanFilm</span>
+        <span><i class="legend-color lunar-color"></i>Lunar</span>
+        <span><i class="legend-color all-color"></i>NamtanFilm + Lunar</span>
+      </div>
+
+      <div class="calendar-toolbar">
+        <button id="prevMonth" class="round-button" aria-label="Previous month">←</button>
+        <h3 id="calendarMonth">December 2026</h3>
+        <button id="nextMonth" class="round-button" aria-label="Next month">→</button>
+      </div>
+
+      <div class="calendar" id="calendar"></div>
+      <div class="event-list" id="eventList"></div>
+    </section>
+
+    <section class="section" id="series">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" data-i18n="section03">03 / ON SCREEN</p>
+          <h2 data-i18n="seriesTitle">Series & Projects</h2>
+        </div>
+        <p data-i18n="seriesHint">Explore their shared and individual screen work.</p>
+      </div>
+      <div class="series-grid" id="seriesGrid"></div>
+    </section>
+
+    <section class="section fanmeeting-section" id="fanmeetings">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" data-i18n="section04">04 / MEMORIES AROUND THE WORLD</p>
+          <h2 data-i18n="fanmeetingsTitle">Fan Meeting Archive</h2>
+        </div>
+        <p data-i18n="fanmeetingsHint">Select an event title to open its original announcement.</p>
+      </div>
+      <div class="archive-note">
+        <span>37</span>
+        <p data-i18n="archiveNote">moments and counting — newest events first.</p>
+      </div>
+      <ol class="fanmeeting-list" id="fanmeetingList"></ol>
+    </section>
+
+    <section class="section fancon-section" id="fancon">
+      <div class="fancon-cover">
+        <img src="images/namtanfilm.jpg" alt="NamtanFilm">
+        <div class="fancon-overlay">
+          <p class="eyebrow">SPECIAL EVENT</p>
+          <h2>NAMTANFILM<br>GLAMOROUS FANCON</h2>
+          <p>🗓️ FRI, 13 NOVEMBER 2026 & SAT, 14 NOVEMBER 2026</p>
+          <p>📍 Union Hall, Union Mall</p>
+        </div>
+      </div>
+
+      <div class="section-heading compact-heading">
+        <div>
+          <p class="eyebrow" data-i18n="section05">05 / THE SHOW</p>
+          <h2 data-i18n="fanconTitle">Glamorous Fancon</h2>
+        </div>
+      </div>
+
+      <div class="video-grid" id="fanconVideos"></div>
+
+      <a class="spotify-card"
+         href="https://open.spotify.com/playlist/01bDx1K9MxdmJ7Q1Aav5k8?si=zkTi4skRSaeP5id9QNhi6g"
+         target="_blank" rel="noopener">
+        <span class="spotify-icon">♫</span>
+        <span>
+          <b>NAMTANFILM GLAMOROUS FANCON OFFICIAL SETLIST</b>
+          <small>Listen on Spotify ↗</small>
+        </span>
+        <span class="spotify-arrow">↗</span>
+      </a>
+    </section>
+
+    <section class="section music-section" id="music">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" data-i18n="section06">06 / PRESS PLAY</p>
+          <h2 data-i18n="musicTitle">Official Music Videos</h2>
+        </div>
+        <p data-i18n="musicHint">Watch the official music videos below.</p>
+      </div>
+      <div class="video-grid" id="musicVideos"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#home">
+      <span class="brand-mark">NF</span>
+      <span>NAMTANFILM <b>UNIVERSE</b></span>
+    </a>
+    <p data-i18n="footerNote">
+      A fan-made, non-commercial website. All images, videos and trademarks belong to their respective owners.
+    </p>
+    <a href="#home" class="back-top" data-i18n="backTop">BACK TO TOP ↑</a>
+  </footer>
+
+  <div class="modal" id="seriesModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+      <p class="eyebrow">SERIES / OFFICIAL VIDEO</p>
+      <h2 id="modalTitle"></h2>
+      <div id="modalMeta"></div>
+      <div class="modal-video" id="modalVideo"></div>
     </div>
   </div>
-</section>
 
-<section id="schedule">
-  <div class="section-title">
-    <h2 id="scheduleTitle">Event Calendar</h2>
-    <p id="scheduleSub">Keep every special date close to your heart.</p>
-  </div>
-
-  <div class="calendar-wrap">
-    <div class="calendar-head">
-      <button onclick="changeMonth(-1)">←</button>
-      <h3 id="monthLabel"></h3>
-      <button onclick="changeMonth(1)">→</button>
-    </div>
-    <div class="calendar" id="calendar"></div>
-  </div>
-
-  <div class="event-list">
-    <div class="section-title">
-      <h2 id="upcomingTitle">Upcoming Events</h2>
-    </div>
-    <div id="events"></div>
-  </div>
-</section>
-
-<section id="gallery">
-  <div class="section-title">
-    <h2>Our Gallery</h2>
-    <p>Precious moments, forever remembered.</p>
-  </div>
-  <p class="gallery-note">
-    ✦ Photo gallery coming soon ✦<br>
-    Add your permitted photos and beautiful memories here.
-  </p>
-</section>
-
-<footer>
-  <div>☾ NamtanFilm Universe ✦</div>
-  <div>A fan-made website, created with love.</div>
-  <div>Not affiliated with or endorsed by the artists or their agency.</div>
-  <div>© 2026 NamtanFilm Universe</div>
-</footer>
-
-<script>
-
-// Add verified events here.
-// Month is 1-12. Example below is an illustrative placeholder.
-
-const events = [
-
-  {
-    date: "2026-12-11",
-    title: "JOURNAL BODY OIL UNWRAP FESTIWOW WITH JUNIOR & LUNAR",
-    titleZh: "JOURNAL BODY OIL UNWRAP FESTIWOW WITH JUNIOR & LUNAR",
-    category: "Lunar",
-    participants: "Lunar",
-    location: "Live on TikTok: @Journalboutiqueth",
-    locationZh: "TikTok 直播：@Journalboutiqueth",
-    time: "08:00 PM (Bangkok Time)",
-    note: "",
-    noteZh: ""
-  },
-
-  {
-    date: "2026-12-12",
-    title: "Hello Sunshine, Hello Best Skin with Film & Lunar",
-    titleZh: "Hello Sunshine, Hello Best Skin with Film & Lunar",
-    category: "Film",
-    participants: "Film Rachanun + Lunar",
-    location: "L'Oréal Shopee Live",
-    locationZh: "L'Oréal Shopee Live 直播",
-    time: "12:00–13:00 (Bangkok Time)",
-    note: "",
-    noteZh: ""
-  },
-
-  {
-    date: "2026-12-12",
-    title: "INFINITY Medical Clinic",
-    titleZh: "INFINITY Medical Clinic",
-    category: "Lunar",
-    participants: "Lunar",
-    location: "Central RAMA 3",
-    locationZh: "Central RAMA 3",
-    time: "05:00 PM (Bangkok Time)",
-    note: "",
-    noteZh: ""
-  },
-
-  {
-    date: "2026-12-13",
-    title: "NAMTANFILM - DOUBLE TROUBLE WITH LUNAR IN HO CHI MINH CITY",
-    titleZh: "NAMTANFILM - DOUBLE TROUBLE WITH LUNAR IN HO CHI MINH CITY",
-    category: "NamtanFilm",
-    participants: "NamtanFilm + Lunar",
-    location: "C30 Stage, Ho Chi Minh City",
-    locationZh: "C30 Stage, 胡志明市",
-    time: "04:00 PM (Vietnam Time)",
-    note: "",
-    noteZh: ""
-  },
-
-  {
-    date: "2026-12-20",
-    title: "FILM & LUNAR 1st FAN MEETING IN KUALA LUMPUR",
-    titleZh: "FILM & LUNAR 1st FAN MEETING IN KUALA LUMPUR",
-    category: "Film",
-    participants: "Film Rachanun + Lunar",
-    location: "JioSpace, Kuala Lumpur",
-    locationZh: "JioSpace, 吉隆坡",
-    time: "03:30 PM (Malaysia Time)",
-    note: "",
-    noteZh: ""
-  },
-
-  {
-    date: "2026-12-24",
-    title: "SF Friends Screening Marvel Studios' Avengers: Doomsday",
-    titleZh: "SF Friends Screening Marvel Studios' Avengers: Doomsday",
-    category: "NamtanFilm",
-    participants: "NamtanFilm + Lunar",
-    location: "SFW CentralWorld, WORLD MAX CINEMA",
-    locationZh: "SFW CentralWorld, WORLD MAX CINEMA",
-    time: "05:30 PM (Bangkok Time)",
-    note: "",
-    noteZh: ""
-  },
-
-  {
-    date: "2026-12-24",
-    title: "KING POWER CELEBRATION 2027: LET THE JOY MOVE YOU",
-    titleZh: "KING POWER CELEBRATION 2027: LET THE JOY MOVE YOU",
-    category: "Lunar",
-    participants: "Lunar",
-    location: "King Power Rangnam",
-    locationZh: "King Power Rangnam",
-    time: "06:00 PM (Bangkok Time)",
-    note: "",
-    noteZh: ""
-  },
-
-  {
-    date: "2026-12-26",
-    title: "Sweet Year-End · Meet Namtan",
-    titleZh: "Sweet Year-End · Meet Namtan",
-    category: "Namtan",
-    participants: "Namtan Tipnaree",
-    location: "China (Not publicly disclosed)",
-    locationZh: "中国（地点暂未公开）",
-    time: "Time TBA",
-    note: "",
-    noteZh: ""
-  },
-
-  {
-    date: "2026-12-27",
-    title: "Starlight Gathering · Meet Film",
-    titleZh: "Starlight Gathering · Meet Film",
-    category: "Film",
-    participants: "Film Rachanun",
-    location: "China (Not publicly disclosed)",
-    locationZh: "中国（地点暂未公开）",
-    time: "Time TBA",
-    note: "",
-    noteZh: ""
-  }
-
-];
-
-
-let currentDate = new Date();
-let language = "en";
-
-function toggleLanguage() {
-  language = language === "en" ? "zh" : "en";
-
-  const zh = language === "zh";
-
-  document.getElementById("langBtn").innerText = zh ? "English" : "中文";
-  document.getElementById("heroText").innerText = zh
-    ? "一个属于 Namtan、Film 和可爱吉祥物 Lunar 的小小宇宙。"
-    : "A little universe dedicated to Namtan, Film and their lovely mascot Lunar.";
-
-  document.getElementById("profileTitle").innerText = zh ? "认识我们的星星" : "Meet Our Stars";
-  document.getElementById("profileSub").innerText = zh ? "两位美好的灵魂，一个特别的宇宙。" : "Two beautiful souls, one special universe.";
-
-  document.getElementById("namtanText").innerText = zh
-    ? "在这里认识 Namtan 的故事、演艺事业和精彩时刻。"
-    : "Discover Namtan's story, career, achievements and memorable moments.";
-
-  document.getElementById("filmText").innerText = zh
-    ? "在这里认识 Film 的故事、演艺事业和精彩时刻。"
-    : "Discover Film's story, career, achievements and memorable moments.";
-
-  document.getElementById("lunarSub").innerText = zh ? "我们特别的小月亮。" : "Our little moon, our special mascot.";
-
-  document.getElementById("lunarText").innerText = zh
-    ? "欢迎来到 Lunar 的专属空间。这里可以加入官方吉祥物介绍、个性、生日和趣味资料。"
-    : "Welcome to Lunar's little corner. Add Lunar's official mascot introduction, personality, birthday and fun facts here.";
-
-  document.getElementById("scheduleTitle").innerText = zh ? "活动日历" : "Event Calendar";
-  document.getElementById("scheduleSub").innerText = zh ? "把每一个特别的日子珍藏起来。" : "Keep every special date close to your heart.";
-  document.getElementById("upcomingTitle").innerText = zh ? "即将到来的活动" : "Upcoming Events";
-
-  renderCalendar();
-  renderEvents();
-}
-
-function changeMonth(amount) {
-  currentDate.setMonth(currentDate.getMonth() + amount);
-  renderCalendar();
-}
-
-function renderCalendar() {
-  const year = currentDate.getFullYear();
-  const month = currentDate.getMonth();
-
-  const monthNames = language === "zh"
-    ? Array.from({length:12},(_,i)=>`${i+1}月`)
-    : ["January","February","March","April","May","June",
-       "July","August","September","October","November","December"];
-
-  document.getElementById("monthLabel").innerText =
-    `${monthNames[month]} ${year}`;
-
-  const days = language === "zh"
-    ? ["日","一","二","三","四","五","六"]
-    : ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
-
-  const calendar = document.getElementById("calendar");
-  calendar.innerHTML = "";
-
-  days.forEach(day => {
-    const el = document.createElement("div");
-    el.className = "day-name";
-    el.innerText = day;
-    calendar.appendChild(el);
-  });
-
-  const firstDay = new Date(year,month,1).getDay();
-  const totalDays = new Date(year,month+1,0).getDate();
-
-  for(let i=0;i<firstDay;i++) {
-    const empty = document.createElement("div");
-    empty.className = "day empty";
-    calendar.appendChild(empty);
-  }
-
-  for(let day=1;day<=totalDays;day++) {
-    const el = document.createElement("div");
-    el.className = "day";
-
-    const isToday =
-      day === new Date().getDate() &&
-      month === new Date().getMonth() &&
-      year === new Date().getFullYear();
-
-    const dateString =
-      `${year}-${String(month+1).padStart(2,"0")}-${String(day).padStart(2,"0")}`;
-
-    const hasEvent = events.some(event => event.date === dateString);
-
-    if(isToday) el.classList.add("today");
-    const dayEvents = events.filter(
-  event => event.date === dateString
-);
-
-if(dayEvents.length > 0) {
-  el.classList.add("event");
-
-  const categories = [...new Set(
-    dayEvents.map(event => event.category)
-  )];
-
-  const colors = {
-    Namtan: "#4F8FD8",
-    Film: "#F5D36F",
-    NamtanFilm: "linear-gradient(90deg, #4F8FD8 50%, #F5D36F 50%)",
-    Lunar: "linear-gradient(90deg, #202020 50%, #FFFFFF 50%)"
-  };
-
-  if(categories.length === 1) {
-    el.style.background = colors[categories[0]] || "#DCEAFF";
-  } else {
-    el.style.background =
-      "linear-gradient(90deg, #4F8FD8 50%, #F5D36F 50%)";
-  }
-}
-
-    el.innerText = day;
-    calendar.appendChild(el);
-  }
-}
-
-function renderEvents() {
-  const container = document.getElementById("events");
-  container.innerHTML = "";
-
-  const today = new Date().toISOString().slice(0,10);
-
-  const upcoming = events
-    .filter(event => event.date >= today)
-    .sort((a,b)=>a.date.localeCompare(b.date));
-
-  if(upcoming.length === 0) {
-    container.innerHTML = `
-      <div class="event-item">
-        <h4>${language === "zh" ? "敬请期待 ✦" : "Stay tuned ✦"}</h4>
-        <p>${language === "zh"
-          ? "目前还没有添加已确认的活动。"
-          : "No confirmed upcoming events have been added yet."}</p>
-      </div>`;
-    return;
-  }
-
-  upcoming.forEach(event => {
-    const item = document.createElement("div");
-    item.className = "event-item";
-
-    const title = document.createElement("h4");
-    title.textContent = event.title;
-
-    const details = document.createElement("p");
-    details.textContent = `${event.date} · ${event.location || ""}`;
-
-    item.append(title,details);
-    container.appendChild(item);
-  });
-}
-
-renderCalendar();
-renderEvents();
-
-</script>
+  <script src="script.js"></script>
 </body>
 </html>
