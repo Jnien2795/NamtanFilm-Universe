@@ -1,0 +1,518 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NamtanFilm Universe</title>
+
+<style>
+:root {
+  --navy: #19345d;
+  --blue: #dceaff;
+  --blue-dark: #5279ad;
+  --yellow: #ffe9a8;
+  --cream: #fffdf7;
+  --text: #263957;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--text);
+  font-family: Georgia, "Noto Serif SC", serif;
+}
+
+header {
+  background: rgba(255,253,247,.96);
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid #e8edf5;
+}
+
+.logo {
+  color: var(--navy);
+  font-size: 21px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+nav {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--navy);
+  font-size: 13px;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 30px;
+  padding: 10px 17px;
+  background: var(--navy);
+  color: white;
+}
+
+.hero {
+  background: linear-gradient(135deg,#18345e,#527bad);
+  color: white;
+  text-align: center;
+  padding: 105px 20px;
+}
+
+.hero .small {
+  color: var(--yellow);
+  letter-spacing: 4px;
+  font-size: 12px;
+}
+
+.hero h1 {
+  font-size: clamp(38px,7vw,76px);
+  margin: 20px 0;
+  color: #fff0b9;
+}
+
+.hero p {
+  max-width: 550px;
+  margin: auto;
+  line-height: 1.9;
+  color: #e1eaff;
+}
+
+.hero button {
+  margin-top: 28px;
+  background: var(--yellow);
+  color: var(--navy);
+}
+
+section {
+  padding: 75px 8%;
+  scroll-margin-top: 75px;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 38px;
+}
+
+.section-title h2 {
+  font-size: 32px;
+  color: var(--navy);
+}
+
+.section-title p {
+  color: #8796aa;
+  font-size: 14px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 25px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.card {
+  background: white;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 8px 28px #233c5c12;
+  border: 1px solid #e9edf5;
+}
+
+.card-image {
+  height: 220px;
+  background: linear-gradient(140deg,#b9d4f4,#fff0bf);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--navy);
+  font-size: 20px;
+}
+
+.card-content {
+  padding: 22px;
+  line-height: 1.8;
+}
+
+.card-content h3 { color: var(--navy); }
+
+.tag {
+  color: #8c6e2c;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+#lunar { background: #eef4ff; }
+
+.calendar-wrap {
+  max-width: 850px;
+  margin: auto;
+  background: white;
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 8px 30px #233c5c10;
+}
+
+.calendar-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.calendar-head h3 { color: var(--navy); }
+
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7,1fr);
+  gap: 7px;
+  text-align: center;
+}
+
+.day-name {
+  color: #8294ad;
+  font-size: 12px;
+  padding: 10px 0;
+}
+
+.day {
+  min-height: 55px;
+  padding: 12px 3px;
+  border-radius: 10px;
+  background: #f5f8fd;
+  font-size: 13px;
+}
+
+.day.today { background: var(--yellow); }
+.day.event { border: 2px solid #86a9d8; }
+.day.empty { background: transparent; }
+
+.event-list {
+  max-width: 850px;
+  margin: 35px auto 0;
+}
+
+.event-item {
+  background: white;
+  border-left: 4px solid #83a9df;
+  padding: 18px;
+  margin: 12px 0;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px #233c5c0c;
+}
+
+.event-item h4 { margin: 0 0 8px; }
+.event-item p { font-size: 13px; color: #718198; }
+
+.gallery-note {
+  text-align: center;
+  color: #718198;
+  line-height: 2;
+}
+
+footer {
+  background: var(--navy);
+  color: #e6edfa;
+  text-align: center;
+  padding: 35px 15px;
+  font-size: 12px;
+  line-height: 2;
+}
+
+@media(max-width:650px) {
+  header { padding: 15px 4%; }
+  .logo { font-size: 15px; }
+  nav { gap: 9px; }
+  nav a { font-size: 10px; }
+  nav a:nth-child(2), nav a:nth-child(4) { display:none; }
+  section { padding: 55px 5%; }
+  .calendar-wrap { padding: 12px; }
+  .day { min-height: 43px; padding: 10px 1px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">✦ NamtanFilm Universe</div>
+  <nav>
+    <a href="#home">HOME</a>
+    <a href="#profile">PROFILE</a>
+    <a href="#lunar">LUNAR</a>
+    <a href="#schedule">SCHEDULE</a>
+    <a href="#gallery">GALLERY</a>
+    <button onclick="toggleLanguage()" id="langBtn">中文</button>
+  </nav>
+</header>
+
+<div class="hero" id="home">
+  <div class="small">A LITTLE WORLD FULL OF LOVE</div>
+  <h1>Two Stars, One Universe.</h1>
+  <p id="heroText">
+    A little universe dedicated to Namtan, Film and their lovely mascot Lunar.
+  </p>
+  <button onclick="document.querySelector('#profile').scrollIntoView()">
+    Explore the Universe ✦
+  </button>
+</div>
+
+<section id="profile">
+  <div class="section-title">
+    <h2 id="profileTitle">Meet Our Stars</h2>
+    <p id="profileSub">Two beautiful souls, one special universe.</p>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-image">Namtan ✦</div>
+      <div class="card-content">
+        <div class="tag">THE STAR</div>
+        <h3>Namtan Tipnaree</h3>
+        <p id="namtanText">
+          Discover Namtan's story, career, achievements and memorable moments.
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-image">Film ✦</div>
+      <div class="card-content">
+        <div class="tag">THE STAR</div>
+        <h3>Film Rachanun</h3>
+        <p id="filmText">
+          Discover Film's story, career, achievements and memorable moments.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="lunar">
+  <div class="section-title">
+    <h2>☾ Meet Lunar</h2>
+    <p id="lunarSub">Our little moon, our special mascot.</p>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-image">☾ LUNAR ☾</div>
+      <div class="card-content">
+        <div class="tag">OUR MASCOT</div>
+        <h3>Lunar</h3>
+        <p id="lunarText">
+          Welcome to Lunar's little corner. Add Lunar's official
+          mascot introduction, personality, birthday and fun facts here.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="schedule">
+  <div class="section-title">
+    <h2 id="scheduleTitle">Event Calendar</h2>
+    <p id="scheduleSub">Keep every special date close to your heart.</p>
+  </div>
+
+  <div class="calendar-wrap">
+    <div class="calendar-head">
+      <button onclick="changeMonth(-1)">←</button>
+      <h3 id="monthLabel"></h3>
+      <button onclick="changeMonth(1)">→</button>
+    </div>
+    <div class="calendar" id="calendar"></div>
+  </div>
+
+  <div class="event-list">
+    <div class="section-title">
+      <h2 id="upcomingTitle">Upcoming Events</h2>
+    </div>
+    <div id="events"></div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="section-title">
+    <h2>Our Gallery</h2>
+    <p>Precious moments, forever remembered.</p>
+  </div>
+  <p class="gallery-note">
+    ✦ Photo gallery coming soon ✦<br>
+    Add your permitted photos and beautiful memories here.
+  </p>
+</section>
+
+<footer>
+  <div>☾ NamtanFilm Universe ✦</div>
+  <div>A fan-made website, created with love.</div>
+  <div>Not affiliated with or endorsed by the artists or their agency.</div>
+  <div>© 2026 NamtanFilm Universe</div>
+</footer>
+
+<script>
+
+// Add verified events here.
+// Month is 1-12. Example below is an illustrative placeholder.
+const events = [
+  // { date: "2027-01-15", title: "Event name", location: "Location" }
+];
+
+let currentDate = new Date();
+let language = "en";
+
+function toggleLanguage() {
+  language = language === "en" ? "zh" : "en";
+
+  const zh = language === "zh";
+
+  document.getElementById("langBtn").innerText = zh ? "English" : "中文";
+  document.getElementById("heroText").innerText = zh
+    ? "一个属于 Namtan、Film 和可爱吉祥物 Lunar 的小小宇宙。"
+    : "A little universe dedicated to Namtan, Film and their lovely mascot Lunar.";
+
+  document.getElementById("profileTitle").innerText = zh ? "认识我们的星星" : "Meet Our Stars";
+  document.getElementById("profileSub").innerText = zh ? "两位美好的灵魂，一个特别的宇宙。" : "Two beautiful souls, one special universe.";
+
+  document.getElementById("namtanText").innerText = zh
+    ? "在这里认识 Namtan 的故事、演艺事业和精彩时刻。"
+    : "Discover Namtan's story, career, achievements and memorable moments.";
+
+  document.getElementById("filmText").innerText = zh
+    ? "在这里认识 Film 的故事、演艺事业和精彩时刻。"
+    : "Discover Film's story, career, achievements and memorable moments.";
+
+  document.getElementById("lunarSub").innerText = zh ? "我们特别的小月亮。" : "Our little moon, our special mascot.";
+
+  document.getElementById("lunarText").innerText = zh
+    ? "欢迎来到 Lunar 的专属空间。这里可以加入官方吉祥物介绍、个性、生日和趣味资料。"
+    : "Welcome to Lunar's little corner. Add Lunar's official mascot introduction, personality, birthday and fun facts here.";
+
+  document.getElementById("scheduleTitle").innerText = zh ? "活动日历" : "Event Calendar";
+  document.getElementById("scheduleSub").innerText = zh ? "把每一个特别的日子珍藏起来。" : "Keep every special date close to your heart.";
+  document.getElementById("upcomingTitle").innerText = zh ? "即将到来的活动" : "Upcoming Events";
+
+  renderCalendar();
+  renderEvents();
+}
+
+function changeMonth(amount) {
+  currentDate.setMonth(currentDate.getMonth() + amount);
+  renderCalendar();
+}
+
+function renderCalendar() {
+  const year = currentDate.getFullYear();
+  const month = currentDate.getMonth();
+
+  const monthNames = language === "zh"
+    ? Array.from({length:12},(_,i)=>`${i+1}月`)
+    : ["January","February","March","April","May","June",
+       "July","August","September","October","November","December"];
+
+  document.getElementById("monthLabel").innerText =
+    `${monthNames[month]} ${year}`;
+
+  const days = language === "zh"
+    ? ["日","一","二","三","四","五","六"]
+    : ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+
+  const calendar = document.getElementById("calendar");
+  calendar.innerHTML = "";
+
+  days.forEach(day => {
+    const el = document.createElement("div");
+    el.className = "day-name";
+    el.innerText = day;
+    calendar.appendChild(el);
+  });
+
+  const firstDay = new Date(year,month,1).getDay();
+  const totalDays = new Date(year,month+1,0).getDate();
+
+  for(let i=0;i<firstDay;i++) {
+    const empty = document.createElement("div");
+    empty.className = "day empty";
+    calendar.appendChild(empty);
+  }
+
+  for(let day=1;day<=totalDays;day++) {
+    const el = document.createElement("div");
+    el.className = "day";
+
+    const isToday =
+      day === new Date().getDate() &&
+      month === new Date().getMonth() &&
+      year === new Date().getFullYear();
+
+    const dateString =
+      `${year}-${String(month+1).padStart(2,"0")}-${String(day).padStart(2,"0")}`;
+
+    const hasEvent = events.some(event => event.date === dateString);
+
+    if(isToday) el.classList.add("today");
+    if(hasEvent) el.classList.add("event");
+
+    el.innerText = day;
+    calendar.appendChild(el);
+  }
+}
+
+function renderEvents() {
+  const container = document.getElementById("events");
+  container.innerHTML = "";
+
+  const today = new Date().toISOString().slice(0,10);
+
+  const upcoming = events
+    .filter(event => event.date >= today)
+    .sort((a,b)=>a.date.localeCompare(b.date));
+
+  if(upcoming.length === 0) {
+    container.innerHTML = `
+      <div class="event-item">
+        <h4>${language === "zh" ? "敬请期待 ✦" : "Stay tuned ✦"}</h4>
+        <p>${language === "zh"
+          ? "目前还没有添加已确认的活动。"
+          : "No confirmed upcoming events have been added yet."}</p>
+      </div>`;
+    return;
+  }
+
+  upcoming.forEach(event => {
+    const item = document.createElement("div");
+    item.className = "event-item";
+
+    const title = document.createElement("h4");
+    title.textContent = event.title;
+
+    const details = document.createElement("p");
+    details.textContent = `${event.date} · ${event.location || ""}`;
+
+    item.append(title,details);
+    container.appendChild(item);
+  });
+}
+
+renderCalendar();
+renderEvents();
+
+</script>
+</body>
+</html>
