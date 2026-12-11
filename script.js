@@ -445,48 +445,56 @@ $("#nextMonth").addEventListener("click", () => {
    SERIES
 ========================= */
 
-const series = [
-  {
-    title: "Last Twilight (2023)",
-    namtan: "Phojai",
-    film: "Gee",
-    disabled: true
-  },
-  {
-    title: "Ploy’s Yearbook (2024)",
-    namtan: "Ploy Ploypang",
-    film: "Ploy Pandara",
-    disabled: true
-  },
-  {
-    title: "Pluto (2024)",
-    namtan: "Ai-oon | Ob-oom Ingsamak",
-    film: "May Methawi",
-    video: "cBq6p5lMxvg",
-    label: "Official Trailer"
-  },
-  {
-    title: "Girl Rules (2025)",
-    namtan: "Prim",
-    film: "Bambi",
-    video: "lDUD3omAlHA",
-    label: "Official Trailer"
-  },
-  {
-    title: "Her",
-    namtan: "Apo",
-    film: "Porpan",
-    video: "OXfExloO350",
-    label: "Official Pilot"
-  },
-  {
-    title: "Lost In Your Eyes",
-    namtan: "Plum",
-    film: "Mild",
-    video: "TtMyOQrVHGE",
-    label: "Official Pilot"
-  }
+
+const series=[
+ {
+   title:"Last Twilight (2023)",
+   namtan:"Phojai",
+   film:"Gee",
+   disabled:true,
+   image:"images/Last%20Twilight.jpg"
+ },
+ {
+   title:"Ploy's Yearbook (2024)",
+   namtan:"Ploy Ploypang",
+   film:"Ploy Pandara",
+   disabled:true,
+   image:"images/Ploy's%20Yearbook.jpg"
+ },
+ {
+   title:"Pluto (2024)",
+   namtan:"Ai-oon | Ob-oom Ingsamak",
+   film:"May Methawi",
+   video:"cBq6p5lMxvg",
+   label:"Official Trailer",
+   image:"images/Pluto.jpg"
+ },
+ {
+   title:"Girl Rules (2025)",
+   namtan:"Prim",
+   film:"Bambi",
+   video:"lDUD3omAlHA",
+   label:"Official Trailer",
+   image:"images/Girl%20Rules.jpg"
+ },
+ {
+   title:"Her",
+   namtan:"Apo",
+   film:"Porpan",
+   video:"OXfExloO350",
+   label:"Official Pilot",
+   image:"images/Her.jpg"
+ },
+ {
+   title:"Lost In Your Eyes",
+   namtan:"Plum",
+   film:"Mild",
+   video:"TtMyOQrVHGE",
+   label:"Official Pilot",
+   image:"images/Lost%20in%20your%20eyes.jpg"
+ }
 ];
+
 
 function renderSeries() {
   $("#seriesGrid").innerHTML = series.map((s, i) => `
