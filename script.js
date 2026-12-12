@@ -277,7 +277,7 @@ const scheduleEvents = [
     title: "SF Friends Screening Marvel Studios' Avengers: Doomsday",
     time: "17:30 (Bangkok time)",
     place: "SFW CentralWorld, WORLD MAX CINEMA",
-    who: "duo"
+    who: "all"
   },
   {
     date: "2026-12-24",
