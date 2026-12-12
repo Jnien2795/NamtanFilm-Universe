@@ -57,15 +57,12 @@ button { font: inherit; }
 .brand b { color: #399fbd; }
 
 .brand-mark {
-  width: 35px;
-  height: 35px;
-  display: grid;
-  place-items: center;
-  border-radius: 12px 12px 12px 4px;
-  background: var(--blue);
-  color: #123746;
-  font-size: 12px;
-  letter-spacing: -.06em;
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 14px;
+  display: block;
+  flex-shrink: 0;
 }
 
 .main-nav {
