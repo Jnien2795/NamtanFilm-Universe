@@ -359,14 +359,21 @@ function renderCalendar() {
     const key = dateKey(shownYear, shownMonth, d);
     const ev = scheduleEvents.filter(e => e.date === key);
 
-    cal.insertAdjacentHTML("beforeend", `
-      <button class="calendar-day ${ev.length ? "has-event" : ""} ${selectedDate === key ? "selected" : ""}"
-        data-date="${key}" type="button">
-        <span class="day-number">${d}</span>
-        <span class="day-bars">
-          ${ev.map(e => `<i class="day-bar ${e.who}"></i>`).join("")}
-        </span>
-      </button>
+   
+const barTypes = ev.flatMap(e =>
+  e.who === "all" ? ["duo", "lunar"] : [e.who]
+);
+
+cal.insertAdjacentHTML("beforeend",`
+  <button class="calendar-day ${ev.length?"has-event":""} ${selectedDate===key?"selected":""}"
+    data-date="${key}" type="button">
+    <span class="day-number">${d}</span>
+    <span class="day-bars">
+      ${barTypes.map(type=>`<i class="day-bar ${type}"></i>`).join("")}
+    </span>
+  </button>
+`);
+
     `);
   }
 
