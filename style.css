@@ -543,18 +543,20 @@ button { font: inherit; }
   color: #637780;
 }
 
-.day-bars {
-  display: flex;
-  gap: 3px;
-  margin-top: 10px;
-  flex-wrap: wrap;
+.day-bar.duo {
+  background: linear-gradient(
+    90deg,
+    var(--blue) 50%,
+    var(--yellow) 50%
+  );
 }
 
-.day-bar {
-  height: 7px;
-  flex: 1;
-  min-width: 13px;
-  border-radius: 10px;
+.day-bar.lunar {
+  background: linear-gradient(
+    90deg,
+    #111 50%,
+    #dfdeda 50%
+  );
 }
 
 .day-bar.namtan { background: var(--blue); }
