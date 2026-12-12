@@ -375,7 +375,7 @@ for (let d = 1; d <= days; d++) {
         ${barTypes.map(type => `<i class="day-bar ${type}"></i>`).join("")}
       </span>
     </button>
-  `);
+  );
 }
 
 
