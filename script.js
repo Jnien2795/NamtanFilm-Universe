@@ -356,27 +356,26 @@ function renderCalendar() {
   }
 
 
-for (let d = 1; d <= days; d++) {
-  const key = dateKey(shownYear, shownMonth, d);
-  const ev = scheduleEvents.filter(e => e.date === key);
+  for (let d = 1; d <= days; d++) {
+    const key = dateKey(shownYear, shownMonth, d);
+    const ev = scheduleEvents.filter(e => e.date === key);
 
-  // 将 NamtanFilm + Lunar 拆成两条，并去除重复标记
-  const barTypes = [...new Set(
-    ev.flatMap(e =>
-      e.who === "all" ? ["duo", "lunar"] : [e.who]
-    )
-  )];
+    const barTypes = [...new Set(
+      ev.flatMap(e =>
+        e.who === "all" ? ["duo", "lunar"] : [e.who]
+      )
+    )];
 
-  cal.insertAdjacentHTML("beforeend", `
-    <button class="calendar-day ${ev.length ? "has-event" : ""} ${selectedDate === key ? "selected" : ""}"
-      data-date="${key}" type="button">
-      <span class="day-number">${d}</span>
-      <span class="day-bars">
-        ${barTypes.map(type => `<i class="day-bar ${type}"></i>`).join("")}
-      </span>
-    </button>
-  );
-}
+    cal.insertAdjacentHTML("beforeend", `
+      <button class="calendar-day ${ev.length ? "has-event" : ""} ${selectedDate === key ? "selected" : ""}"
+        data-date="${key}" type="button">
+        <span class="day-number">${d}</span>
+        <span class="day-bars">
+          ${barTypes.map(type => `<i class="day-bar ${type}"></i>`).join("")}
+        </span>
+      </button>
+    `);
+  }
 
 
   $$(".calendar-day[data-date]").forEach(b => {
