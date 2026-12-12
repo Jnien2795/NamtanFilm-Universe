@@ -1075,3 +1075,34 @@ button { font: inherit; }
 .series-poster {
   overflow: hidden;
 }
+
+.day-bars {
+  display: flex;
+  gap: 3px;
+  width: 100%;
+  justify-content: center;
+  margin-top: 5px;
+}
+
+.day-bar {
+  display: block;
+  width: 15px;
+  height: 4px;
+  border-radius: 4px;
+}
+
+.day-bar.duo {
+  background: linear-gradient(
+    to right,
+    #6b9edb 50%,
+    #f0c45b 50%
+  );
+}
+
+.day-bar.lunar {
+  background: linear-gradient(
+    to right,
+    #222 50%,
+    #aaa 50%
+  );
+}
