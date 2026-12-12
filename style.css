@@ -1106,3 +1106,40 @@ button { font: inherit; }
     #aaa 50%
   );
 }
+
+
+/* 日历颜色条容器 */
+.day-bars {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+  width: 100%;
+}
+
+/* 每一条颜色条 */
+.day-bar {
+  display: block;
+  width: 22px;
+  height: 5px;
+  border-radius: 5px;
+  flex-shrink: 0;
+}
+
+/* NamtanFilm：蓝色＋黄色 */
+.day-bar.duo {
+  background: linear-gradient(
+    90deg,
+    var(--blue) 50%,
+    var(--yellow) 50%
+  );
+}
+
+/* Lunar：黑色＋灰色 */
+.day-bar.lunar {
+  background: linear-gradient(
+    90deg,
+    #111 50%,
+    #dfdeda 50%
+  );
+}
