@@ -355,27 +355,27 @@ function renderCalendar() {
     cal.insertAdjacentHTML("beforeend", '<div class="calendar-day empty"></div>');
   }
 
-
   for (let d = 1; d <= days; d++) {
-    const key = dateKey(shownYear, shownMonth, d);
-    const ev = scheduleEvents.filter(e => e.date === key);
+  const key = dateKey(shownYear, shownMonth, d);
+  const ev = scheduleEvents.filter(e => e.date === key);
 
-    const barTypes = [...new Set(
-      ev.flatMap(e =>
-        e.who === "all" ? ["duo", "lunar"] : [e.who]
-      )
-    )];
+  const barTypes = [...new Set(
+    ev.flatMap(e =>
+      e.who === "all" ? ["duo", "lunar"] : [e.who]
+    )
+  )];
 
-    cal.insertAdjacentHTML("beforeend", `
-      <button class="calendar-day ${ev.length ? "has-event" : ""} ${selectedDate === key ? "selected" : ""}"
-        data-date="${key}" type="button">
-        <span class="day-number">${d}</span>
-        <span class="day-bars">
-          ${barTypes.map(type => `<i class="day-bar ${type}"></i>`).join("")}
-        </span>
-      </button>
-    `);
-  }
+  cal.insertAdjacentHTML("beforeend", `
+    <button class="calendar-day ${ev.length ? "has-event" : ""} ${selectedDate === key ? "selected" : ""}"
+      data-date="${key}" type="button">
+      <span class="day-number">${d}</span>
+      <span class="day-bars">
+        ${barTypes.map(type => `<i class="day-bar ${type}"></i>`).join("")}
+      </span>
+    </button>
+  `);
+}
+
 
 
   $$(".calendar-day[data-date]").forEach(b => {
