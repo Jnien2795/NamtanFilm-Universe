@@ -266,6 +266,13 @@ const scheduleEvents = [
     who: "all"
   },
   {
+    date: "2026-12-17",
+    title: "Canon SELPHY QX20 with LUNAR",
+    time: "1:00 PM (Bangkok time)",
+    place: "GMM Grammy Place, Bangkok",
+    who: "lunar"
+  },
+  {
     date: "2026-12-20",
     title: "FILM & LUNAR 1st FAN MEETING IN KUALA LUMPUR",
     time: "3:30 PM (Malaysia time)",
