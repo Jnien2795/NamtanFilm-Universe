@@ -240,7 +240,7 @@ const scheduleEvents = [
   {
     date: "2026-12-11",
     title: "JOURNAL BODY OIL UNWRAP FESTIWOW WITH JUNIOR & LUNAR",
-    time: "08:00 PM (Bangkok time)",
+    time: "20:00 (Bangkok time)",
     place: "Live on TikTok: @Journalboutiqueth",
     who: "lunar"
   },
@@ -254,7 +254,7 @@ const scheduleEvents = [
   {
     date: "2026-12-12",
     title: "INFINITY Medical Clinic",
-    time: "5:00 PM (Bangkok time)",
+    time: "17:00 (Bangkok time)",
     place: "Central RAMA 3",
     who: "lunar"
   },
@@ -268,21 +268,21 @@ const scheduleEvents = [
   {
     date: "2026-12-17",
     title: "Canon SELPHY QX20 with LUNAR",
-    time: "1:00 PM (Bangkok time)",
+    time: "13:00 (Bangkok time)",
     place: "GMM Grammy Place, Bangkok",
     who: "lunar"
   },
   {
     date: "2026-12-20",
     title: "FILM & LUNAR 1st FAN MEETING IN KUALA LUMPUR",
-    time: "3:30 PM (Malaysia time)",
+    time: "15:30 (Malaysia time)",
     place: "JioSpace, Kuala Lumpur",
     who: "filmlunar"
   },
   {
     date: "2026-12-21",
     title: "MAMA OK ROSE' ลองgevity สวนเบญจสิริ",
-    time: "6:00 PM (Bangkok time)",
+    time: "18:00 (Bangkok time)",
     place: "Benchasiri Park, Bangkok",
     who: "lunar"
   },
@@ -296,7 +296,7 @@ const scheduleEvents = [
   {
     date: "2026-12-24",
     title: "KING POWER CELEBRATION 2027: LET THE JOY MOVE YOU",
-    time: "6:00 PM (Bangkok time)",
+    time: "18:00 (Bangkok time)",
     place: "King Power Rangnam",
     who: "lunar"
   },
