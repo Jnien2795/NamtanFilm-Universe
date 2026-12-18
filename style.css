@@ -1078,33 +1078,43 @@ button { font: inherit; }
 
 .day-bars {
   display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 3px;
+  margin-top: 6px;
+  width: 100%;
+}
+
+.day-bar-row {
+  display: flex;
+  align-items: center;
   gap: 3px;
   width: 100%;
-  justify-content: center;
-  margin-top: 5px;
+  height: 5px;
 }
 
 .day-bar {
   display: block;
-  width: 15px;
-  height: 4px;
-  border-radius: 4px;
+  flex: 1;
+  min-width: 0;
+  height: 5px;
+  border-radius: 5px;
 }
 
-.day-bar.duo {
-  background: linear-gradient(
-    to right,
-    #6b9edb 50%,
-    #f0c45b 50%
-  );
+.day-bar.namtan {
+  background: #5DCEEC;
+}
+
+.day-bar.film {
+  background: #F4D66D;
 }
 
 .day-bar.lunar {
-  background: linear-gradient(
-    to right,
-    #222 50%,
-    #aaa 50%
-  );
+  background: linear-gradient(90deg, #111 50%, #dfdeda 50%);
+}
+
+.day-bar.duo {
+  background: linear-gradient(90deg, #5DCEEC 50%, #F4D66D 50%);
 }
 
 
