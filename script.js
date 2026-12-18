@@ -280,6 +280,13 @@ const scheduleEvents = [
     who: "film"
   },
   {
+    date: "2026-12-21",
+    title: "MAMA OK ROSE' ลองgevity สวนเบญจสิริ",
+    time: "6:00 PM (Bangkok time)",
+    place: "Benchasiri Park, Bangkok",
+    who: "lunar"
+  },
+  {
     date: "2026-12-24",
     title: "SF Friends Screening Marvel Studios' Avengers: Doomsday",
     time: "17:30 (Bangkok time)",
