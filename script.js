@@ -249,7 +249,7 @@ const scheduleEvents = [
     title: "Hello Sunshine, Hello Best Skin with Film & Lunar",
     time: "12:00–13:00 (Bangkok time)",
     place: "Live on L’Oréal Shopee Live",
-    who: "film"
+    who: "filmlunar"
   },
   {
     date: "2026-12-12",
@@ -277,7 +277,7 @@ const scheduleEvents = [
     title: "FILM & LUNAR 1st FAN MEETING IN KUALA LUMPUR",
     time: "3:30 PM (Malaysia time)",
     place: "JioSpace, Kuala Lumpur",
-    who: "film"
+    who: "filmlunar"
   },
   {
     date: "2026-12-21",
@@ -336,6 +336,8 @@ const whoLabel = {
   duo: "NamtanFilm",
   lunar: "Lunar",
   all: "NamtanFilm + Lunar",
+  filmlunar: "Film Rachanun + Lunar",
+  namtanlunar: "Namtan Tipnaree + Lunar",
 };
 
 let shownYear = 2026;
