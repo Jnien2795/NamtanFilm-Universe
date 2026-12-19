@@ -315,6 +315,13 @@ const scheduleEvents = [
     who: "film"
   },
   {
+    date: "2027-01-23",
+    title: "NamtanFilm Glamorous FANCON in Macao",
+    time: "17:00 (Macao Time)",
+    place: "The Londoner Theatre 倫敦人劇場",
+    who: "duo"
+  },
+  {
     date: "2027-02-13",
     title: "2027 NAMTAN & FILM 1ST FAN MEETING IN SEOUL",
     time: "15:00 (Korea time)",
@@ -605,6 +612,7 @@ document.addEventListener("keydown", e => {
 const fanmeetings = [
   ["BLUSH BLOSSOM FAN FEST 2026: MIDNIGHT BLOOM IN SINGAPORE","2027-03-20","https://x.com/sanyansiyu29/status/2129063220316946522?a=1jBKqmplhRB-4ecP5kE"],
   ["2027 NAMTAN & FILM 1ST FAN MEETING IN SEOUL","2027-02-13","https://x.com/GMMTV/status/2120396102759280798?a=lHPfyEEx9NdJqlJ_33w"],
+  ["NamtanFilm Glamorous FANCON in Macao","2027-01-23","https://x.com/GMMTV/status/2133879952844202324?a=GkYAJljlK3rNVN_pZm8&s=20"],
   ["FILM & LUNAR 1st FAN MEETING IN KUALA LUMPUR","2026-12-20","https://x.com/sanyansiyu29/status/2113450360065134670?a=d3mQDKQCp2LtgbofKKk"],
   ["NAMTANFILM - DOUBLE TROUBLE WITH LUNAR IN HO CHI MINH CITY","2026-12-03","https://x.com/GMMTV/status/2116395565508632585?a=ayLE7RIv95tFdmrhrwI"],
   ["NAMTANFILM GLAMOROUS FANCON","2026-11-13 & 2026-11-14","https://x.com/GMMTV/status/2098655032975704395?a=cVr9vi7KFE4yY5SscyQ"],
