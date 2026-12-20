@@ -301,20 +301,6 @@ const scheduleEvents = [
     who: "lunar"
   },
   {
-    date: "2026-12-26",
-    title: "Sweet Year-End · Meet Namtan",
-    time: "Time not announced",
-    place: "China (venue not publicly disclosed)",
-    who: "namtan"
-  },
-  {
-    date: "2026-12-27",
-    title: "Starlight Gathering · Meet Film",
-    time: "Time not announced",
-    place: "China (venue not publicly disclosed)",
-    who: "film"
-  },
-  {
     date: "2027-01-23",
     title: "NamtanFilm Glamorous FANCON in Macao",
     time: "17:00 (Macao Time)",
