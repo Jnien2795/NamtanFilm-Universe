@@ -287,6 +287,13 @@ const scheduleEvents = [
     who: "lunar"
   },
   {
+    date: "2026-12-22",
+    title: "GrabFood ถูกกว่าซัวร์ กับ LUNAR AVOCEAN TOMAFOX JUMMO",
+    time: "18:00 (Bangkok time)",
+    place: "Live on Facebook /YouTube: GMMTV | Facebook: GrabTH",
+    who: "lunar"
+  },
+  {
     date: "2026-12-24",
     title: "SF Friends Screening Marvel Studios' Avengers: Doomsday",
     time: "17:30 (Bangkok time)",
