@@ -295,6 +295,13 @@ const scheduleEvents = [
   },
   {
     date: "2026-12-24",
+    title: "NESVITAxNamtanLIVE",
+    time: "12:00 (Bangkok time)",
+    place: "LIVE on Shopee: Nestle Food & Beverages Official",
+    who: "namtan"
+  },
+  {
+    date: "2026-12-24",
     title: "SF Friends Screening Marvel Studios' Avengers: Doomsday",
     time: "17:30 (Bangkok time)",
     place: "SFW CentralWorld, WORLD MAX CINEMA",
@@ -308,6 +315,41 @@ const scheduleEvents = [
     who: "lunar"
   },
   {
+    date: "2026-12-27",
+    title: "2.2 ไบเทอร์โบ โชว์หยุดโลก",
+    time: "15:00 (Bangkok time)",
+    place: "Activity Area, 1* Floor, Central Khon Kaen",
+    who: "lunar"
+  },
+  {
+    date: "2026-12-29",
+    title: "NESVITA×FilmxGodjiLIVE",
+    time: "19:00 (Bangkok time)",
+    place: "Live on TikTok: Shop at Nestle",
+    who: "film"
+  },
+  {
+    date: "2026-12-31",
+    title: "Siam Paragon The Magical Celebration 2027",
+    time: "21:00 (Bangkok time)",
+    place: "Parc Paragon,MF",
+    who: "lunar"
+  },
+  {
+    date: "2027-01-02",
+    title: "THE MALL LIFESTORE THE GREAT HAPPY NEW YEAR",
+    time: "18:00 (Bangkok time)",
+    place: "M LIFESTYLE HALL ชั้น 1 เดอะมอลล์ไลฟ์สโตร์ งามวงศ์วาน (1st Floor, The Mall Lifestore Ngamwongwan)",
+    who: "lunar"
+  },
+  {
+    date: "2027-01-17",
+    title: "Hair Bestie Party with Film & Lunar",
+    time: "TBA",
+    place: "VE/LA Studio สุขุมวิท 49",
+    who: "filmlunar"
+  },
+  {
     date: "2027-01-23",
     title: "NamtanFilm Glamorous FANCON in Macao",
     time: "17:00 (Macao Time)",
@@ -315,9 +357,30 @@ const scheduleEvents = [
     who: "duo"
   },
   {
+    date: "2027-01-28",
+    title: "AVOCADO x NAMTAN : LUCKY FAN EVENT",
+    time: "TBA",
+    place: "private event",
+    who: "namtan"
+  },
+  {
     date: "2027-02-13",
     title: "2027 NAMTAN & FILM 1ST FAN MEETING IN SEOUL",
-    time: "15:00 (Korea time)",
+    time: "15:00 (Bangkok time)",
+    place: "BITEC, Bangna Hall 98-99",
+    who: "lunar"
+  },
+  {
+    date: "2027-02-27",
+    title: "ULLAVEE LOVE BEYOND TIME CONCERT",
+    time: "18:00	 (Korea time)",
+    place: "Seoul",
+    who: "duo"
+  },
+  {
+    date: "2027-02-28",
+    title: "ULLAVEE LOVE BEYOND TIME CONCERT",
+    time: "18:00	 (Korea time)",
     place: "Seoul",
     who: "duo"
   },
