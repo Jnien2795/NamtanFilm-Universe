@@ -366,23 +366,23 @@ const scheduleEvents = [
   {
     date: "2027-02-13",
     title: "2027 NAMTAN & FILM 1ST FAN MEETING IN SEOUL",
-    time: "15:00 (Bangkok time)",
-    place: "BITEC, Bangna Hall 98-99",
-    who: "lunar"
+    time: "15:00 (Korea time)",
+    place: "Seoul",
+    who: "all"
   },
   {
     date: "2027-02-27",
     title: "ULLAVEE LOVE BEYOND TIME CONCERT",
-    time: "18:00	 (Korea time)",
-    place: "Seoul",
-    who: "duo"
+    time: "18:00	 (Bangkok time)",
+    place: "BITEC, Bangna Hall 98-99",
+    who: "lunar"
   },
   {
     date: "2027-02-28",
     title: "ULLAVEE LOVE BEYOND TIME CONCERT",
-    time: "18:00	 (Korea time)",
-    place: "Seoul",
-    who: "duo"
+    time: "18:00	 (Bangkok time)",
+    place: "BITEC, Bangna Hall 98-99",
+    who: "lunar"
   },
   {
     date: "2027-03-20",
